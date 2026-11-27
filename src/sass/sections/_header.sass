@@ -2,17 +2,44 @@
 @use "../abstracts/mixins" as *
 
 .header
+  display: flex
+  flex-direction: column
   min-height: 72rem
   background: url('imgs/bg-header.png') center / cover no-repeat
 
   @include respond(tab-port)
     min-height: 47rem
 
+  @include respond(phone)
+    display: flex
+    flex-direction: column-reverse
+    min-height: fit-content
+    background: $color-bg-less-dark
+
   &__logo
     display: block
     width: fit-content
-    margin: 0 auto
+    margin-top: 6rem
 
-    &-mustache
-      @include respond(tab-port)
+    @include respond(phone)
+      margin-top: 0
+
+    &-wrapper
+      height: 100%
+      display: flex
+      flex-grow: 1
+      align-items: start
+      justify-content: center
+
+    &-img
+      height: 100%
+      object-fit: cover
+
+    @include respond(tab-port)
+      height: 10rem
+      &-mustache
+        display: none
+
+    @include respond(phone)
+      &-first
         display: none

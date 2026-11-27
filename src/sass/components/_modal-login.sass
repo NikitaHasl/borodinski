@@ -12,6 +12,9 @@
   border: none
   overflow: visible
 
+  @include respond(phone)
+    max-width: 40rem
+
   &__panel
     position: relative
     display: flex
@@ -21,10 +24,20 @@
     background-color: $color-bg-light
     box-shadow: 0 3rem 5rem rgba($color-bg-dark, .75)
 
+    @include respond(phone)
+      padding: 4rem 2rem
+
   &__close
     position: absolute
     top: 5rem
     right: -10rem
+
+    @include respond(tab-port)
+      top: 3rem
+      right: 3rem
+
+    @include respond(phone)
+      display: none
 
   &__cross
     display: flex
@@ -43,6 +56,9 @@
       background-color: $color-bg-light
       border-radius: 50%
 
+      @include respond(tab-port)
+        background-color: $color-bg-dark
+
     &::after
       transform: rotate(45deg)
 
@@ -51,12 +67,26 @@
 
   &__title
     @include font($weight: 700, $size: 4rem, $color: $color-text-dark)
+    text-align: center
+    margin-bottom: 2rem
+
+    @include respond(phone)
+      font-size: 3rem
+      line-height: 3rem
 
   &__description
     @include font($weight: 400, $size: 1.8rem, $color: $color-text-dark)
+    text-align: center
+    margin-bottom: 3rem
 
   &__form
     width: 100%
+
+  &__fields
+    display: flex
+    flex-direction: column
+    gap: .5rem
+    margin-bottom: 2.5rem
 
   &__field
     display: block
@@ -75,10 +105,12 @@
     .modal-login__input-text:not(:placeholder-shown) ~ &
       opacity: 0
       visibility: hidden
+
   &__options
     display: flex
     justify-content: space-between
     align-items: center
+    margin-bottom: 3rem
 
   &__remember
     @include font($weight: 400, $size: 1.8rem, $color: $color-text-dark)
@@ -91,3 +123,20 @@
   &__forgot
     @include font($weight: 400, $size: 1.8rem, $color: $color-text-dark)
     text-decoration: underline
+
+  &__buttons
+    @include respond(phone)
+      display: grid
+      grid-template-columns: 1fr 1fr
+      gap: 2rem
+
+  &__close-btn
+    display: none
+
+    @include respond(phone)
+      display: block
+
+  &__submit-btn
+    @include respond(phone)
+      & > span
+        display: none

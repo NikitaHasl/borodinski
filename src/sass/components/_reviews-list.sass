@@ -15,10 +15,16 @@
     padding: 0 2rem
     cursor: pointer
 
+    @include respond(phone)
+      display: none
+
   &__viewport
     width: 100%
     border: .1rem solid $color-border-light
     overflow: hidden
+
+    @include respond(phone)
+      border: none
 
   &__list
     display: flex
@@ -38,6 +44,10 @@
       align-items: center
       padding: 0 3rem
 
+    @include respond(phone)
+      align-items: flex-start
+      padding: 1rem 2rem 0 0
+
   &__img
     width: 100%
     height: 100%
@@ -50,6 +60,11 @@
       border-radius: 50%
       object-fit: cover
 
+    @include respond(phone)
+      max-width: 10rem
+      border-radius: 0
+      border: .1rem solid $color-border-light
+
   &__body
     padding: 3.5rem 7rem
 
@@ -60,8 +75,12 @@
       padding-left: 0
       padding-right: .5rem
 
+    @include respond(phone)
+      padding: 0
+
   &__author
     @include font($weight: 700, $size: 2.4rem, $color: $color-text-dark, $line-height: 2.7rem)
+    margin-bottom: 1.2rem
 
   &__text
     @include font($weight: 400, $size: 1.8rem, $color: $color-text-dark, $line-height: 2.7rem)

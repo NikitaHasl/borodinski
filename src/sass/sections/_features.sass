@@ -13,4 +13,13 @@
   clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 50% 100%, 0% 90%)
 
   @include respond(tab-port)
+    margin-top: -18rem
+    background: linear-gradient(
+    to bottom,
+    transparent 18rem,
+    $color-bg-less-dark 18rem
+  )
     clip-path: polygon(0% 0%, 100% 0%, 100% 95%, 50% 100%, 0% 95%)
+
+  @include respond(phone)
+    margin-top: 0

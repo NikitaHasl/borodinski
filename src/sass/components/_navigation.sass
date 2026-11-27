@@ -1,21 +1,69 @@
 @use "../abstracts/variables" as *
 @use "../abstracts/mixins" as *
+@use "sass:color"
 
 .navigation
   background-color: $color-bg-dark
 
+  @include respond(phone)
+    background-color: $color-accent
+    overflow-x: clip
+
   &__wrapper
+    position: relative
+
+  &__menu
     display: flex
     justify-content: space-evenly
 
     @include respond(tab-port)
       justify-content: space-between
 
+    @include respond(phone)
+      position: absolute
+      top: 0
+      left: 7rem
+      height: 100vh
+      width: calc( 100% - 7rem )
+      flex-direction: column
+      justify-content: start
+      background-color: color.scale($color-accent, $blackness: 20%)
+      z-index: 1
+      transform: translateX(100%)
+      visibility: hidden
+      opacity: 0
+      overflow: hidden
+      transition: transform .3s, visibility .3s, opacity .3s
+
+      &_open
+        transform: translateX(0)
+        visibility: visible
+        opacity: 1
+        overflow: visible
+
+      &::before
+        content: ""
+        display: block
+        position: absolute
+        width: .8rem
+        height: 100%
+        background: linear-gradient(90deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0) 100%)
+        opacity: .3
+        pointer-events: none
+        z-index: 10
+
   &__list
     display: flex
 
     @include respond(tab-port)
-      gap: 3rem
+      flex-grow: 1
+      justify-content: space-between
+
+    @include respond(phone)
+      flex-direction: column
+      flex-grow: 0
+      gap: .1rem
+      box-shadow: inset 20px 0px 15px -10px rgba(0, 0, 0, 0.24)
 
   &__link
     @include font($weight: 700, $size: 1.8rem, $color: $color-text-light)
@@ -31,6 +79,10 @@
 
     @include respond(tab-port)
       padding: 3rem 0
+
+    @include respond(phone)
+      padding: 1.6rem
+      background-color: $color-accent
 
     &_current
 
@@ -49,6 +101,9 @@
         @include respond(tab-port)
           width: 100%
 
+        @include respond(phone)
+          display: none
+
     &:hover
       color: $color-text-dark
       background-color: $color-bg-light
@@ -57,8 +112,61 @@
         color: $color-accent
         background-color: transparent
 
+      @include respond(phone)
+        color: $color-text-light
+        background-color: $color-accent
+
     &:active
       color: rgba($color-text-dark, .3)
 
       @include respond(tab-port)
         color: rgba($color-text-light, .3)
+
+  &__current-page
+    display: none
+
+    @include respond(phone)
+      @include font($weight: 700, $size: 1.8rem, $color: $color-text-light, $line-height: 2.4rem)
+      display: block
+      text-transform: uppercase
+      text-align: center
+      padding: 1.3rem
+      pointer-events: none
+
+  &__burger
+    display: none
+
+    @include respond(phone)
+      position: absolute
+      top: 0
+      left: auto
+      right: 0
+      display: flex
+      flex-direction: column
+      gap: .6rem
+      width: 7rem
+      padding: 1.6rem
+      background-color: color.scale($color-accent, $blackness: 20%)
+      cursor: pointer
+      z-index: 10
+      transition: left .3s, right .3s
+
+      & > span
+        width: 100%
+        height: .2rem
+        background-color: $color-bg-light
+
+      &_open
+        left: 0
+        right: auto
+        gap: 0
+        padding: 2.3rem 1.6rem
+
+        & > span:nth-child(1)
+          transform: translateY(.1rem) rotate(45deg)
+
+        & > span:nth-child(2)
+          display: none
+
+        & > span:nth-child(3)
+          transform: translateY(-.1rem) rotate(-45deg)

@@ -5,6 +5,10 @@
   @include font($weight: 700, $size: 4rem, $color: $color-text-dark)
   text-transform: uppercase
 
+  @include respond(phone)
+    font-size: 3rem
+    line-height: 3rem
+
 .title-3
   @include font($weight: 700, $size: 1.8rem, $color: $color-text-light)
   text-transform: uppercase

@@ -5,3 +5,14 @@
   padding: 5rem 0
   border-top: .1rem solid $color-border-light
   background-color: $color-bg-light
+
+  @include respond(phone)
+    position: relative
+    padding: 2rem 2rem 3.5rem
+    clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 50% 100%, 0% 90%)
+    z-index: 1
+
+  &__button
+    width: 16rem
+    @include respond(phone)
+      display: none

@@ -9,6 +9,10 @@
   background-color: $color-bg-light
   transition: border .3s, outline .3s
 
+  @include respond(phone)
+    font-size: 1.8rem
+    padding: 1.8rem
+
   &::placeholder
     color: $color-text-dark
 
