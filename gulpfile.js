@@ -7,11 +7,10 @@ import autoprefixer from "gulp-autoprefixer";
 import cleanCss from "gulp-clean-css";
 import plumber from "gulp-plumber";
 import htmlmin from "gulp-htmlmin";
-import terser from "gulp-terser";
-import concat from "gulp-concat";
 import ttf2woff2 from "gulp-ttf2woff2";
 import imagemin, { mozjpeg, optipng, svgo } from "gulp-imagemin";
 import { deleteAsync } from "del";
+import { build as esbuild } from "esbuild";
 
 const sass = gulpSass(dartSasss);
 const browser = browserSync.create();
@@ -22,19 +21,20 @@ const browser = browserSync.create();
 // dest - итоговая сборка
 const paths = {
 	html: {
-		src: "src/index.html",
+		src: "src/html/*.html",
 		serve: "serve",
 		dest: "dist",
 	},
 	styles: {
-		src: "src/sass/**/*.sass",
-		serve: "serve",
-		dest: "dist",
+		src: "src/sass/pages/*.sass",
+		serve: "serve/styles",
+		dest: "dist/styles",
 	},
 	scripts: {
-		src: "src/js/*.js",
-		serve: "serve",
-		dest: "dist",
+		src: "src/js/**/*.js",
+		entry: "src/js/pages/*.js",
+		serve: "serve/js",
+		dest: "dist/js",
 	},
 	images: {
 		src: "src/imgs/*",
@@ -98,24 +98,30 @@ const htmlBuild = () => {
 		.pipe(gulp.dest(paths.html.dest));
 };
 
-// Компиляция скриптов для разработки, plumber - чтобы не падала сборка, sourcemap для отслкживания и собираем в один файл bundle.js
+// Компиляция скриптов для разработки, отдельным сборщиком esbuild, собираем для каждого html свой bundle, с картами и без минификация
 const scriptsDev = () => {
-	return gulp
-		.src(paths.scripts.src)
-		.pipe(plumber())
-		.pipe(sourcemaps.init())
-		.pipe(concat("bundle.js"))
-		.pipe(sourcemaps.write("."))
-		.pipe(gulp.dest(paths.scripts.serve));
+	return esbuild({
+		entryPoints: [paths.scripts.entry],
+		outdir: paths.scripts.serve,
+		outbase: "src/js/pages",
+		bundle: true,
+		sourcemap: true,
+		entryNames: "[name]",
+		platform: "browser",
+	});
 };
 
-// Компиляция скриптов для production, собираем в один файл bundle.js и сжимаем его
+// Компиляция скриптов для production, отдельным сборщиком esbuild, собираем для каждого html свой bundle и минифицируем
 const scriptsBuild = () => {
-	return gulp
-		.src(paths.scripts.src)
-		.pipe(concat("bundle.js"))
-		.pipe(terser())
-		.pipe(gulp.dest(paths.scripts.dest));
+	return esbuild({
+		entryPoints: [paths.scripts.entry],
+		outdir: paths.scripts.serve,
+		outbase: "src/js/pages",
+		bundle: true,
+		minify: true,
+		entryNames: "[name]",
+		platform: "browser",
+	});
 };
 
 // Картинки для разработки. Просто переносим
