@@ -1,4 +1,4 @@
-import "../mudules/menu";
-import "../mudules/modal-login";
-import "../mudules/advantages-slider";
-import "../mudules/reviews-slider";
+import "../modules/menu";
+import "../modules/modal-login";
+import "../modules/advantages-slider";
+import "../modules/reviews-slider";
