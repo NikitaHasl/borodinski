@@ -4,42 +4,30 @@
 .header
   display: flex
   flex-direction: column
-  min-height: 72rem
-  background: url('../imgs/bg-header.png') center / cover no-repeat
+  background-color: $color-bg-warm
 
-  @include respond(tab-port)
-    min-height: 47rem
+  &__wrapper
+    background: url('../imgs/bg-header.png') center / cover no-repeat
+    clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 50% 100%, 0% 80%)
+    padding-bottom: 10rem
+
+    @include respond(tab-port)
+      clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 50% 100%, 0% 90%)
+
+    @include respond(phone)
+      clip-path: none
+
+  &_main
+    min-height: 72rem
+    clip-path: none
+    background: url('../imgs/bg-header.png') center / cover no-repeat
+
+    @include respond(tab-port)
+      min-height: 47rem
 
   @include respond(phone)
     display: flex
     flex-direction: column-reverse
+    padding-bottom: 0
     min-height: fit-content
-    background: $color-bg-less-dark
-
-  &__logo
-    display: block
-    width: fit-content
-    margin-top: 6rem
-
-    @include respond(phone)
-      margin-top: 0
-
-    &-wrapper
-      height: 100%
-      display: flex
-      flex-grow: 1
-      align-items: start
-      justify-content: center
-
-    &-img
-      height: 100%
-      object-fit: cover
-
-    @include respond(tab-port)
-      height: 10rem
-      &-mustache
-        display: none
-
-    @include respond(phone)
-      &-first
-        display: none
+    background: $color-bg-muted
