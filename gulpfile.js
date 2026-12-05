@@ -17,6 +17,7 @@ const browser = browserSync.create();
 
 // Пути к папкам
 // src - исходники
+// entry - точки входа, от которых компилирутся файлы
 // serve - папка локального сервера, для разоаботки
 // dest - итоговая сборка
 const paths = {
@@ -26,7 +27,8 @@ const paths = {
 		dest: "dist",
 	},
 	styles: {
-		src: "src/sass/pages/*.sass",
+		src: "src/sass/**/*.sass",
+		entry: "src/sass/pages/*.sass",
 		serve: "serve/styles",
 		dest: "dist/styles",
 	},
@@ -53,7 +55,7 @@ const paths = {
 // Компиляция sass в css для разработки. Подключаем plumber, sourcemap И логирование
 const stylesDev = () => {
 	return gulp
-		.src(paths.styles.src)
+		.src(paths.styles.entry)
 		.pipe(plumber())
 		.pipe(sourcemaps.init())
 		.pipe(sass().on("error", sass.logError))
@@ -65,7 +67,7 @@ const stylesDev = () => {
 // Компиляция sass в css для production. Компилируем, добавляем префиксы и чистим
 const stylesBuild = () => {
 	return gulp
-		.src(paths.styles.src)
+		.src(paths.styles.entry)
 		.pipe(sass().on("error", sass.logError))
 		.pipe(autoprefixer())
 		.pipe(cleanCss())
