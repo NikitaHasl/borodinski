@@ -16,6 +16,11 @@
 
     @include respond(phone)
       clip-path: none
+      display: flex
+      flex-direction: column-reverse
+      padding-bottom: 0
+      min-height: fit-content
+      background: $color-bg-muted
 
   &_main
     min-height: 72rem
@@ -25,9 +30,5 @@
     @include respond(tab-port)
       min-height: 47rem
 
-  @include respond(phone)
-    display: flex
-    flex-direction: column-reverse
-    padding-bottom: 0
-    min-height: fit-content
-    background: $color-bg-muted
+    @include respond(phone)
+      min-height: fit-content
