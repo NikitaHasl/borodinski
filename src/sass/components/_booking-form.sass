@@ -1,0 +1,86 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.booking-form
+  display: flex
+  flex-direction: column
+  gap: 6.5rem
+
+  &__group
+    border: none
+
+    &_names
+      display: flex
+      flex-direction: column
+      gap: 3.5rem
+
+  &__field
+    flex: 1
+    min-width: 0
+
+  &__textarea
+    max-height: 20rem
+
+  &__name
+    display: flex
+    justify-content: space-between
+    align-items: center
+    gap: 3.5rem
+
+  &__contacts
+    display: flex
+    justify-content: space-between
+    align-items: center
+    gap: 3.5rem
+
+  &__legend
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 4rem
+    width: 100%
+    @include font($weight: 400, $size: 3rem, $color: $color-text-dark)
+    text-transform: uppercase
+    text-align: center
+
+    &::after,
+    &::before
+      content: ""
+      display: block
+      flex-grow: 1
+      background-color: $color-border-light
+      height: .1rem
+
+  &__beard-list
+    display: flex
+    align-items: flex-start
+    justify-content: space-between
+
+  &__beard-label
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: 2.5rem
+    cursor: pointer
+
+  &__beard-name
+    @include font($weight: 400, $size: 2.4rem, $color: $color-text-dark)
+
+  &__beard-icon
+    color: $color-accent
+
+  &__services-list
+    display: grid
+    justify-items: start
+    grid-template-columns: repeat(3, 1fr)
+    row-gap: 4rem
+
+  &__services-label
+    display: flex
+    justify-content: center
+    align-items: center
+    gap: 2.4rem
+    cursor: pointer
+
+  &__services-name
+    @include font($weight: 400, $size: 2.4rem, $color: $color-text-dark)

@@ -1,0 +1,32 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.logo
+  height: 100%
+  display: flex
+  flex-grow: 1
+  align-items: start
+  justify-content: center
+
+  @include respond(tab-port)
+    &__mustache
+      display: none
+
+  @include respond(phone)
+    &__first
+      display: none
+
+  &__link
+    display: block
+    width: fit-content
+    margin-top: 6rem
+
+    @include respond(phone)
+      margin-top: 0
+
+  &__img
+    height: 100%
+    object-fit: cover
+
+    @include respond(tab-port)
+      height: 10rem
