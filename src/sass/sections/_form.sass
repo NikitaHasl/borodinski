@@ -5,5 +5,13 @@
   padding: 5rem 0 9rem
   background-color: $color-bg-warm
 
+  @include respond(phone)
+    position: relative
+    padding: 3.5rem 2rem 8rem 2rem
+    clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 50% 100%, 0% 98%)
+
   &__header-button
     width: 16rem
+
+    @include respond(phone)
+      display: none

@@ -27,11 +27,26 @@
     align-items: center
     gap: 3.5rem
 
+    @include respond(tab-port)
+      gap: 0
+
+    @include respond(phone)
+      flex-direction: column
+      align-items: stretch
+      gap: .5rem
+
   &__contacts
     display: flex
     justify-content: space-between
     align-items: center
     gap: 3.5rem
+
+    @include respond(tab-port)
+      flex-direction: column
+      align-items: stretch
+
+    @include respond(phone)
+      gap: .5rem
 
   &__legend
     display: flex
@@ -43,6 +58,9 @@
     text-transform: uppercase
     text-align: center
 
+    @include respond(phone)
+      @include font($weight: 400, $size: 2rem, $color: $color-text-dark)
+
     &::after,
     &::before
       content: ""
@@ -51,10 +69,15 @@
       background-color: $color-border-light
       height: .1rem
 
+      @include respond(phone)
+        display: none
+
   &__beard-list
-    display: flex
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr))
     align-items: flex-start
     justify-content: space-between
+    gap: 3.5rem
 
   &__beard-label
     display: flex
@@ -63,8 +86,12 @@
     gap: 2.5rem
     cursor: pointer
 
-  &__beard-name
+  &__beard-name,
+  &__services-name
     @include font($weight: 400, $size: 2.4rem, $color: $color-text-dark)
+
+    @include respond(phone)
+      font-size: 1.8rem
 
   &__beard-icon
     color: $color-accent
@@ -72,7 +99,7 @@
   &__services-list
     display: grid
     justify-items: start
-    grid-template-columns: repeat(3, 1fr)
+    grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr))
     row-gap: 4rem
 
   &__services-label
@@ -81,6 +108,3 @@
     align-items: center
     gap: 2.4rem
     cursor: pointer
-
-  &__services-name
-    @include font($weight: 400, $size: 2.4rem, $color: $color-text-dark)
