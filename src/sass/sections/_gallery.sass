@@ -1,0 +1,10 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.section-gallery
+  padding: 6rem 0 9rem
+
+  &__wrapper
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr))
+    gap: 3rem

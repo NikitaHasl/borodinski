@@ -1,0 +1,16 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.pricelist__table
+  flex: auto
+  max-width: 63rem
+  border-collapse: collapse
+
+  &-cell
+    padding: 2rem
+    border: .1rem solid $color-border-dark
+    @include font($size: 2rem, $color: $color-text-light)
+
+    &_first
+      text-align: center
+      opacity: .3
