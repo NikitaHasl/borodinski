@@ -1,0 +1,21 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.pricelist__list
+  display: none
+  flex-direction: column
+  gap: 3rem
+
+  @include respond(phone)
+    display: flex
+
+  &-item
+    display: flex
+    align-items: center
+    justify-content: space-between
+    gap: 2rem
+
+    @include font($size: 2rem, $color: $color-text-light)
+
+  &-price
+    flex-shrink: 0

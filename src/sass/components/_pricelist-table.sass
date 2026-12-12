@@ -6,6 +6,12 @@
   max-width: 63rem
   border-collapse: collapse
 
+  @include respond(tab-port)
+    flex: 1
+
+  @include respond(phone)
+    display: none
+
   &-cell
     padding: 2rem
     border: .1rem solid $color-border-dark

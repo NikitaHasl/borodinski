@@ -2,9 +2,27 @@
 @use "../abstracts/mixins" as *
 
 .section-gallery
-  padding: 6rem 0 9rem
+  background-color: $color-bg-warm
+  position: relative
+  margin-top: -8rem
+  padding: 14rem 0 9rem
+  z-index: 2
+
+  @include respond(tab-port)
+    padding-bottom: 10rem
+    clip-path: polygon(0% 0%, 100% 0%, 100% 98%, 50% 100%, 0% 98%)
+
+  @include respond(phone)
+    padding: 3rem 2rem 8rem
 
   &__wrapper
     display: grid
     grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr))
     gap: 3rem
+
+    @include respond(tab-port)
+      grid-template-columns: 1fr
+
+  & .button-main_section-header
+    @include respond(phone)
+      display: none

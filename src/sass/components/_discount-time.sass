@@ -7,15 +7,40 @@
   justify-content: center
   align-items: center
   gap: 3rem
-  padding: 0 6.5rem
+  padding: 2rem 4.5rem
   max-width: 27rem
   border: .1rem solid $color-border-dark
 
+  @include respond(tab-port)
+    flex: 1
+    max-width: none
+    flex-direction: row
+    justify-content: start
+    gap: 10rem
+    padding: 2rem
+
+  @include respond(phone)
+    gap: 3rem
+    justify-content: space-evenly
+
   &__image
     width: 100%
+    height: 100%
     max-width: 14rem
     color: $color-bg-light
+    aspect-ratio: 1 / 1
+
+    @include respond(tab-port)
+      max-width: 7rem
 
   &__text
     @include font($size: 2rem, $color: $color-text-light, $line-height: 2.7rem)
     text-align: center
+
+    @include respond(tab-port)
+      font-size: 3rem
+      font-weight: 900
+
+    @include respond(phone)
+      font-size: 2rem
+      font-weight: 400

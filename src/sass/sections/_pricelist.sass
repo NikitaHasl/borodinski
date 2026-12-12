@@ -2,9 +2,26 @@
 @use "../abstracts/mixins" as *
 
 .section-pricelist
+  position: relative
   padding: 8rem 0
   background-color: $color-bg-less-dark
+  z-index: 1
+
+  @include respond(tab-port)
+    margin-top: -5rem
+    padding: 10rem 0 6rem
+
+  @include respond(phone)
+    padding: 8rem 2rem
+    clip-path: polygon(0% 0%, 100% 0%, 100% 95%, 50% 100%, 0% 95%)
 
   &__wrapper
     display: flex
     justify-content: space-between
+
+    @include respond(tab-port)
+      flex-direction: column
+      gap: 1rem
+
+    @include respond(phone)
+      gap: 4rem
