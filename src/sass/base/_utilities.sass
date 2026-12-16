@@ -9,6 +9,10 @@
 .margin-bottom-l
   margin-bottom: 6rem
 
+@include mixins.respond(tab-port)
+  .margin-bottom-l
+    margin-bottom: 4rem
+
 @include mixins.respond(phone)
   .margin-bottom-l
     margin-bottom: 3rem
@@ -26,3 +30,6 @@
   clip: rect(0, 0, 0, 0)
   white-space: nowrap
   border: 0
+
+.no-wrap
+  white-space: nowrap
