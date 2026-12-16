@@ -17,6 +17,7 @@ const browser = browserSync.create();
 
 // Пути к папкам
 // src - исходники
+// entry - точки входа, от которых компилирутся файлы
 // serve - папка локального сервера, для разоаботки
 // dest - итоговая сборка
 const paths = {
@@ -53,24 +54,24 @@ const paths = {
 
 // Компиляция sass в css для разработки. Подключаем plumber, sourcemap И логирование
 const stylesDev = () => {
-  return gulp
-    .src(paths.styles.entry)
-    .pipe(plumber())
-    .pipe(sourcemaps.init())
-    .pipe(sass().on("error", sass.logError))
-    .pipe(sourcemaps.write("."))
-    .pipe(gulp.dest(paths.styles.serve))
-    .pipe(browser.stream());
+	return gulp
+		.src(paths.styles.entry)
+		.pipe(plumber())
+		.pipe(sourcemaps.init())
+		.pipe(sass().on("error", sass.logError))
+		.pipe(sourcemaps.write("."))
+		.pipe(gulp.dest(paths.styles.serve))
+		.pipe(browser.stream());
 };
 
 // Компиляция sass в css для production. Компилируем, добавляем префиксы и чистим
 const stylesBuild = () => {
-  return gulp
-    .src(paths.styles.entry)
-    .pipe(sass().on("error", sass.logError))
-    .pipe(autoprefixer())
-    .pipe(cleanCss())
-    .pipe(gulp.dest(paths.styles.dest));
+	return gulp
+		.src(paths.styles.entry)
+		.pipe(sass().on("error", sass.logError))
+		.pipe(autoprefixer())
+		.pipe(cleanCss())
+		.pipe(gulp.dest(paths.styles.dest));
 };
 
 // Компиляция html для разработки. Подключаем plumber и следим за изменениями

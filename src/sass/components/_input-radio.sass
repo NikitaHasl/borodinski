@@ -1,0 +1,37 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.input-radio
+  appearance: none
+  display: grid
+  place-content: center
+  width: 5.2rem
+  height: 5.2rem
+  border-radius: 50%
+  border: .1rem solid $color-border-light
+  background-color: $color-bg-light
+  cursor: pointer
+  transition: all .3s
+
+  &::after
+
+    content: ""
+    width: 1.8rem
+    height: 1.8rem
+    background-color: $color-accent
+    border-radius: 50%
+    opacity: 0
+    transition: opacity .3s
+
+  &:checked::after
+    opacity: 1
+
+  &:focus-visible
+    outline: .4rem solid $color-focus-outline
+    outline-offset: 0
+
+  &:hover
+    border-color: $color-accent
+
+  &:active
+    background-color: rgba($color-accent, 0.6)

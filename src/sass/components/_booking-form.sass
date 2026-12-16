@@ -1,0 +1,110 @@
+@use "../abstracts/variables" as *
+@use "../abstracts/mixins" as *
+
+.booking-form
+  display: flex
+  flex-direction: column
+  gap: 6.5rem
+
+  &__group
+    border: none
+
+    &_names
+      display: flex
+      flex-direction: column
+      gap: 3.5rem
+
+  &__field
+    flex: 1
+    min-width: 0
+
+  &__textarea
+    max-height: 20rem
+
+  &__name
+    display: flex
+    justify-content: space-between
+    align-items: center
+    gap: 3.5rem
+
+    @include respond(tab-port)
+      gap: 0
+
+    @include respond(phone)
+      flex-direction: column
+      align-items: stretch
+      gap: .5rem
+
+  &__contacts
+    display: flex
+    justify-content: space-between
+    align-items: center
+    gap: 3.5rem
+
+    @include respond(tab-port)
+      flex-direction: column
+      align-items: stretch
+
+    @include respond(phone)
+      gap: .5rem
+
+  &__legend
+    display: flex
+    align-items: center
+    justify-content: center
+    gap: 4rem
+    width: 100%
+    @include font($weight: 400, $size: 3rem, $color: $color-text-dark)
+    text-transform: uppercase
+    text-align: center
+
+    @include respond(phone)
+      @include font($weight: 400, $size: 2rem, $color: $color-text-dark)
+
+    &::after,
+    &::before
+      content: ""
+      display: block
+      flex-grow: 1
+      background-color: $color-border-light
+      height: .1rem
+
+      @include respond(phone)
+        display: none
+
+  &__beard-list
+    display: grid
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr))
+    align-items: flex-start
+    justify-content: space-between
+    gap: 3.5rem
+
+  &__beard-label
+    display: flex
+    flex-direction: column
+    align-items: center
+    gap: 2.5rem
+    cursor: pointer
+
+  &__beard-name,
+  &__services-name
+    @include font($weight: 400, $size: 2.4rem, $color: $color-text-dark)
+
+    @include respond(phone)
+      font-size: 1.8rem
+
+  &__beard-icon
+    color: $color-accent
+
+  &__services-list
+    display: grid
+    justify-items: start
+    grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr))
+    row-gap: 4rem
+
+  &__services-label
+    display: flex
+    justify-content: center
+    align-items: center
+    gap: 2.4rem
+    cursor: pointer
