@@ -1,3 +1,3 @@
-import "../mudules/menu";
-import "../mudules/modal-login";
-import "../mudules/booking-form";
+import "../modules/menu";
+import "../modules/modal-login";
+import "../modules/booking-form";
