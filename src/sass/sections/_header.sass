@@ -23,9 +23,11 @@
       background: $color-bg-muted
 
   &_main
-    min-height: 72rem
-    clip-path: none
-    background: url('../imgs/bg-header.png') center / cover no-repeat
+
+    & .header__wrapper
+      min-height: 72rem
+      background: url('../imgs/bg-header.png') center / cover no-repeat
+      clip-path: none
 
     @include respond(tab-port)
       min-height: 47rem
