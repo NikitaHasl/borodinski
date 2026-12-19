@@ -29,8 +29,9 @@
       background: url('../imgs/bg-header.png') center / cover no-repeat
       clip-path: none
 
-    @include respond(tab-port)
-      min-height: 47rem
+      @include respond(tab-port)
+        min-height: 47rem
 
-    @include respond(phone)
-      min-height: fit-content
+      @include respond(phone)
+        min-height: fit-content
+        background: $color-bg-muted
