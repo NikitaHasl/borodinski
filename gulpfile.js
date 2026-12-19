@@ -141,7 +141,7 @@ const imagesBuild = () => {
 		.pipe(
 			imagemin(
 				[
-					mozjpeg({ quality: 90, progressive: true }),
+					mozjpeg({ quality: 70, progressive: true }),
 					optipng({ optimizationLevel: 3 }),
 					svgo({
 						plugins: [
