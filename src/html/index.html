@@ -3,6 +3,10 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="Учебный проект - НЕ комерция. Барбершоп Бородинский в Питере: стрижки, бритье."
+		/>
 		<link rel="icon" href="imgs/favicon.svg" type="image/svg+xml" />
 		<link rel="stylesheet" href="styles/index.css" />
 		<title>Borodinski</title>
@@ -89,7 +93,7 @@
 				</nav>
 
 				<div class="logo">
-					<a href="#" class="logo__link">
+					<a href="#" class="logo__link" aria-label="Бородинский-на главную">
 						<svg
 							class="logo__img"
 							width="370"
@@ -266,243 +270,245 @@
 				</div>
 			</div>
 		</header>
-		<section class="section-features">
-			<div class="container">
-				<div class="stats margin-bottom-m">
-					<div class="stats__intro">
-						<h3 class="stats__title">Стрижка у нас это выгодно!</h3>
-						<p class="stats__subtitle">
-							Мужская стрижка требует точного подхода. Обратимся к статистике:
-						</p>
-						<p class="stats__footnote">* — приведённые данные ложь</p>
+		<main>
+			<section class="section-features">
+				<div class="container">
+					<div class="stats margin-bottom-m">
+						<div class="stats__intro">
+							<h3 class="stats__title">Стрижка у нас это выгодно!</h3>
+							<p class="stats__subtitle">
+								Мужская стрижка требует точного подхода. Обратимся к статистике:
+							</p>
+							<p class="stats__footnote">* — приведённые данные ложь</p>
+						</div>
+
+						<div class="stats__item stats__item_dark-light">
+							<p class="stats__value">1500*</p>
+							<p class="stats__description">рублей вложений</p>
+						</div>
+
+						<div class="stats__item stats__item_light">
+							<p class="stats__value">7 200</p>
+							<p class="stats__description">секунд времени мастера</p>
+						</div>
+
+						<div class="stats__item">
+							<p class="stats__value">90 000</p>
+							<p class="stats__description">постриженных волос</p>
+						</div>
+
+						<div class="stats__item stats__item_dark-light">
+							<p class="stats__value">500 000*</p>
+							<p class="stats__description">лайков и комплиментов</p>
+						</div>
 					</div>
 
-					<div class="stats__item stats__item_dark-light">
-						<p class="stats__value">1500*</p>
-						<p class="stats__description">рублей вложений</p>
-					</div>
-
-					<div class="stats__item stats__item_light">
-						<p class="stats__value">7 200</p>
-						<p class="stats__description">секунд времени мастера</p>
-					</div>
-
-					<div class="stats__item">
-						<p class="stats__value">90 000</p>
-						<p class="stats__description">постриженных волос</p>
-					</div>
-
-					<div class="stats__item stats__item_dark-light">
-						<p class="stats__value">500 000*</p>
-						<p class="stats__description">лайков и комплиментов</p>
-					</div>
-				</div>
-
-				<div class="advantages">
-					<div class="advantages__viewport">
-						<ul class="advantages__list">
-							<li class="advantages__item">
-								<img
-									src="imgs/icon-scissors.svg"
-									alt=""
-									class="advantages__icon"
-								/>
-								<div class="advantages__text">
-									<h3 class="advantages__title">БЫСТРО</h3>
-									<p class="advantages__description">
-										Мы делаем свою работу быстро! Два часа пролетят незаметно и
-										вы — счастливый обладатель стильной стрижки-минутки
-									</p>
-								</div>
-							</li>
-
-							<li class="advantages__item">
-								<img
-									src="imgs/icon-chair.svg"
-									alt=""
-									class="advantages__icon"
-								/>
-								<div class="advantages__text">
-									<h3 class="advantages__title">КРУТО</h3>
-									<p class="advantages__description">
-										Забудьте, как вы стриглись раньше. Мы сделаем из вас звезду
-										футбола или кино. Во всяком случае внешне.
-									</p>
-								</div>
-							</li>
-
-							<li class="advantages__item">
-								<img
-									src="imgs/icon-barberpole.svg"
-									alt=""
-									class="advantages__icon"
-								/>
-								<div class="advantages__text">
-									<h3 class="advantages__title">ДОРОГО</h3>
-									<p class="advantages__description">
-										Наши мастера — профессионалы своего дела не могут стоить
-										дёшево. К тому же, разве цена не даёт определённый статус?
-									</p>
-								</div>
-							</li>
-						</ul>
-					</div>
-
-					<div class="advantages__pagination"></div>
-				</div>
-			</div>
-		</section>
-		<section class="section-news">
-			<div class="container">
-				<div class="section-header margin-bottom-l padding-left-m">
-					<h2 class="title-2">НОВОСТИ И АКЦИИ</h2>
-					<a href="#" class="button-main button-main_section-header"
-						>ПОКАЗАТЬ ВСЕ</a
-					>
-				</div>
-
-				<div class="news">
-					<ul class="news__list">
-						<li class="news__item">
-							<a href="#" class="news__link">
-								<time class="news__date" datetime="2025-09-29">
-									<span class="news__date-day">29</span>
-									<span class="news__date-month">СЕНТ</span>
-								</time>
-								<p class="news__text">
-									Нам наконец завезли Ягермайстер! Теперь вы можете пропусить
-									стаканчик во время стрижки.
-								</p>
-							</a>
-						</li>
-
-						<li class="news__item">
-							<a href="#" class="news__link">
-								<time class="news__date" datetime="2025-09-20">
-									<span class="news__date-day">20</span>
-									<span class="news__date-month">СЕНТ</span>
-								</time>
-								<p class="news__text">
-									В нашей команде пополнение, Борис «Бритва» Стригунец, пополнил
-									наши стройные ряды. Спешите записаться!
-								</p>
-							</a>
-						</li>
-
-						<li class="news__item">
-							<a href="#" class="news__link">
-								<time class="news__date" datetime="2025-09-19">
-									<span class="news__date-day">19</span>
-									<span class="news__date-month">СЕНТ</span>
-								</time>
-								<p class="news__text">
-									Все дорожает, а наши стрижки нет! Как так? Приходите,
-									постригитесь и узнаете, в чем здесь подвох!
-								</p>
-							</a>
-						</li>
-					</ul>
-				</div>
-			</div>
-		</section>
-		<section class="section-reviews">
-			<div class="container">
-				<div class="section-header margin-bottom-l padding-left-m">
-					<h2 class="title-2">ОТЗЫВЫ О НАС</h2>
-					<a href="#" class="button-main button-main_section-header"
-						>ОСТАВИТЬ СВОЙ</a
-					>
-				</div>
-
-				<div class="reviews">
-					<div class="reviews__slider margin-bottom-m">
-						<button
-							class="reviews__arrow reviews__arrow_prev"
-							type="button"
-							aria-label="Предыдущий отзыв"
-						>
-							<img
-								src="imgs/icon-arrow-left.svg"
-								alt=""
-								class="reviews__arrow-icon"
-							/>
-						</button>
-
-						<div class="reviews__viewport">
-							<ul class="reviews__list">
-								<li class="reviews__item">
-									<div class="reviews__photo">
-										<img
-											src="imgs/profile-photo-1.jpg"
-											alt=""
-											class="reviews__img"
-										/>
-									</div>
-
-									<div class="reviews__body">
-										<h3 class="reviews__author">Иван Иванов</h3>
-										<p class="reviews__text">
-											Отличный барбершоп! Мастер внимательно выслушал мои
-											пожелания и сделал именно такую стрижку, какую я хотел.
+					<div class="advantages">
+						<div class="advantages__viewport">
+							<ul class="advantages__list">
+								<li class="advantages__item">
+									<img
+										src="imgs/icon-scissors.svg"
+										alt=""
+										class="advantages__icon"
+									/>
+									<div class="advantages__text">
+										<h3 class="advantages__title">БЫСТРО</h3>
+										<p class="advantages__description">
+											Мы делаем свою работу быстро! Два часа пролетят незаметно
+											и вы — счастливый обладатель стильной стрижки-минутки
 										</p>
 									</div>
 								</li>
 
-								<li class="reviews__item">
-									<div class="reviews__photo">
-										<img
-											src="imgs/profile-photo-2.jpg"
-											alt=""
-											class="reviews__img"
-										/>
-									</div>
-
-									<div class="reviews__body">
-										<h3 class="reviews__author">Сергей Трепов</h3>
-										<p class="reviews__text">
-											Хожу в этот барбершоп уже полгода, и ни разу не пожалел.
-											Мастера всегда понимают, чего я хочу.
+								<li class="advantages__item">
+									<img
+										src="imgs/icon-chair.svg"
+										alt=""
+										class="advantages__icon"
+									/>
+									<div class="advantages__text">
+										<h3 class="advantages__title">КРУТО</h3>
+										<p class="advantages__description">
+											Забудьте, как вы стриглись раньше. Мы сделаем из вас
+											звезду футбола или кино. Во всяком случае внешне.
 										</p>
 									</div>
 								</li>
 
-								<li class="reviews__item">
-									<div class="reviews__photo">
-										<img
-											src="imgs/profile-photo-3.jpg"
-											alt=""
-											class="reviews__img"
-										/>
-									</div>
-
-									<div class="reviews__body">
-										<h3 class="reviews__author">Ирина Савина</h3>
-										<p class="reviews__text">
-											Приводила сюда мужа, но в итоге сама записалась на
-											укладку. Приятно удивил сервис.
+								<li class="advantages__item">
+									<img
+										src="imgs/icon-barberpole.svg"
+										alt=""
+										class="advantages__icon"
+									/>
+									<div class="advantages__text">
+										<h3 class="advantages__title">ДОРОГО</h3>
+										<p class="advantages__description">
+											Наши мастера — профессионалы своего дела не могут стоить
+											дёшево. К тому же, разве цена не даёт определённый статус?
 										</p>
 									</div>
 								</li>
 							</ul>
 						</div>
 
-						<button
-							class="reviews__arrow reviews__arrow_next"
-							type="button"
-							aria-label="Следующий отзыв"
+						<div class="advantages__pagination"></div>
+					</div>
+				</div>
+			</section>
+			<section class="section-news">
+				<div class="container">
+					<div class="section-header margin-bottom-l padding-left-m">
+						<h2 class="title-2">НОВОСТИ И АКЦИИ</h2>
+						<a href="#" class="button-main button-main_section-header"
+							>ПОКАЗАТЬ ВСЕ</a
 						>
-							<img
-								src="imgs/icon-arrow-right.svg"
-								alt=""
-								class="reviews__arrow-icon"
-							/>
-						</button>
 					</div>
 
-					<div class="reviews__pagination"></div>
+					<div class="news">
+						<ul class="news__list">
+							<li class="news__item">
+								<a href="#" class="news__link">
+									<time class="news__date" datetime="2025-09-29">
+										<span class="news__date-day">29</span>
+										<span class="news__date-month">СЕНТ</span>
+									</time>
+									<p class="news__text">
+										Нам наконец завезли Ягермайстер! Теперь вы можете пропусить
+										стаканчик во время стрижки.
+									</p>
+								</a>
+							</li>
+
+							<li class="news__item">
+								<a href="#" class="news__link">
+									<time class="news__date" datetime="2025-09-20">
+										<span class="news__date-day">20</span>
+										<span class="news__date-month">СЕНТ</span>
+									</time>
+									<p class="news__text">
+										В нашей команде пополнение, Борис «Бритва» Стригунец,
+										пополнил наши стройные ряды. Спешите записаться!
+									</p>
+								</a>
+							</li>
+
+							<li class="news__item">
+								<a href="#" class="news__link">
+									<time class="news__date" datetime="2025-09-19">
+										<span class="news__date-day">19</span>
+										<span class="news__date-month">СЕНТ</span>
+									</time>
+									<p class="news__text">
+										Все дорожает, а наши стрижки нет! Как так? Приходите,
+										постригитесь и узнаете, в чем здесь подвох!
+									</p>
+								</a>
+							</li>
+						</ul>
+					</div>
 				</div>
-			</div>
-		</section>
+			</section>
+			<section class="section-reviews">
+				<div class="container">
+					<div class="section-header margin-bottom-l padding-left-m">
+						<h2 class="title-2">ОТЗЫВЫ О НАС</h2>
+						<a href="#" class="button-main button-main_section-header"
+							>ОСТАВИТЬ СВОЙ</a
+						>
+					</div>
+
+					<div class="reviews">
+						<div class="reviews__slider margin-bottom-m">
+							<button
+								class="reviews__arrow reviews__arrow_prev"
+								type="button"
+								aria-label="Предыдущий отзыв"
+							>
+								<img
+									src="imgs/icon-arrow-left.svg"
+									alt=""
+									class="reviews__arrow-icon"
+								/>
+							</button>
+
+							<div class="reviews__viewport">
+								<ul class="reviews__list">
+									<li class="reviews__item">
+										<div class="reviews__photo">
+											<img
+												src="imgs/profile-photo-1.jpg"
+												alt=""
+												class="reviews__img"
+											/>
+										</div>
+
+										<div class="reviews__body">
+											<h3 class="reviews__author">Иван Иванов</h3>
+											<p class="reviews__text">
+												Отличный барбершоп! Мастер внимательно выслушал мои
+												пожелания и сделал именно такую стрижку, какую я хотел.
+											</p>
+										</div>
+									</li>
+
+									<li class="reviews__item">
+										<div class="reviews__photo">
+											<img
+												src="imgs/profile-photo-2.jpg"
+												alt=""
+												class="reviews__img"
+											/>
+										</div>
+
+										<div class="reviews__body">
+											<h3 class="reviews__author">Сергей Трепов</h3>
+											<p class="reviews__text">
+												Хожу в этот барбершоп уже полгода, и ни разу не пожалел.
+												Мастера всегда понимают, чего я хочу.
+											</p>
+										</div>
+									</li>
+
+									<li class="reviews__item">
+										<div class="reviews__photo">
+											<img
+												src="imgs/profile-photo-3.jpg"
+												alt=""
+												class="reviews__img"
+											/>
+										</div>
+
+										<div class="reviews__body">
+											<h3 class="reviews__author">Ирина Савина</h3>
+											<p class="reviews__text">
+												Приводила сюда мужа, но в итоге сама записалась на
+												укладку. Приятно удивил сервис.
+											</p>
+										</div>
+									</li>
+								</ul>
+							</div>
+
+							<button
+								class="reviews__arrow reviews__arrow_next"
+								type="button"
+								aria-label="Следующий отзыв"
+							>
+								<img
+									src="imgs/icon-arrow-right.svg"
+									alt=""
+									class="reviews__arrow-icon"
+								/>
+							</button>
+						</div>
+
+						<div class="reviews__pagination"></div>
+					</div>
+				</div>
+			</section>
+		</main>
 		<footer class="footer">
 			<div class="container">
 				<div class="footer__wrapper">
@@ -521,21 +527,21 @@
 							Давайте дружить!
 						</h3>
 						<div class="footer__socials-icons">
-							<a href="#" class="footer__socials-link">
+							<a href="#" class="footer__socials-link" aria-label="Вконтакте">
 								<img
 									src="imgs/icon-social-vk.svg"
 									alt=""
 									class="footer__socials-icon"
 								/>
 							</a>
-							<a href="#" class="footer__socials-link">
+							<a href="#" class="footer__socials-link" aria-label="Ютуб">
 								<img
 									src="imgs/icon-social-youtube.svg"
 									alt=""
 									class="footer__socials-icon"
 								/>
 							</a>
-							<a href="#" class="footer__socials-link">
+							<a href="#" class="footer__socials-link" aria-label="Телеграм">
 								<img
 									src="imgs/icon-social-tg.svg"
 									alt=""
