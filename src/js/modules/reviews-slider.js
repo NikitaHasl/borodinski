@@ -25,6 +25,10 @@ document.addEventListener("DOMContentLoaded", () => {
 					bulletClass: "reviews__dot",
 					bulletActiveClass: "reviews__dot_current",
 				},
+
+				a11y: {
+					slideRole: "listitem",
+				},
 			});
 		} catch (error) {
 			console.log(error);
